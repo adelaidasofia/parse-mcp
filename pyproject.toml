@@ -32,4 +32,4 @@ build-backend = "setuptools.build_meta"
 # `hooks/` is Claude Code plugin config (no __init__.py), not a package;
 # `tests/` is not shipped.
 py-modules = ["server", "router", "interpret"]
-packages = ["backends"]
+packages = ["backends", "chunkers"]

@@ -457,6 +457,14 @@ def test_get_chunker_unknown_returns_default():
     assert get_chunker("nope").name == "default"
 
 
+def test_the_server_tool_answers():
+    import server
+
+    answer = server.chunk_text("# Title\n\nOne paragraph of text.\n")
+    assert answer["chunk_count"] >= 1
+    assert "paper" in answer["doc_types_available"]
+
+
 def test_list_doc_types():
     types = list_doc_types()
     assert {"default", "paper", "book", "manual", "qa", "resume", "table"}.issubset(set(types))

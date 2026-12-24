@@ -119,7 +119,7 @@ def _read_url(url: str) -> tuple[bytes | None, str, str | None]:
     if sanitize_or_raise is None:
         return None, filename, (
             "web addresses need the mycelium-security package, which checks them: "
-            f"run pip3 install -r {_HERE / 'requirements.txt'}"
+            "see Updating in SETUP.md for the command that adds it"
         )
     try:
         safe_url = sanitize_or_raise(url)
@@ -422,7 +422,7 @@ def chunk_text(
           "doc_types_available": list of all registered chunkers,
         }
     """
-    from chunkers import chunk_text as _chunk_text, list_doc_types  # noqa
+    from chunkers import chunk_text as _chunk_text
     from chunkers.base import ChunkConfig
     from chunkers.dispatcher import list_doc_types as _list
 
