@@ -153,6 +153,8 @@ This plugin sends a single anonymous install signal to `mycelium-ai.co` the firs
 
 **Opt out:** Set the environment variable `MYCELIUM_NO_PING=1` before launching Claude Code. The hook will skip the network call entirely. Already-pinged installs leave a sentinel at `~/.mycelium/onboarded-<plugin>` — delete it if you want to reset state.
 
+**The parsing libraries:** markitdown uses onnxruntime, which reports its use to Microsoft by default. From version 0.2.1, parse-mcp turns those reports off on macOS and Linux, and on Windows with onnxruntime 1.31 or newer. Older versions on Windows use Windows' own event system, which this setting does not control.
+
 ## License
 
 MIT. See `LICENSE`.

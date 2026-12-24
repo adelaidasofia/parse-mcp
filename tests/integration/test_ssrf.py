@@ -9,6 +9,7 @@ actually invokes the helper.
 from __future__ import annotations
 
 import socket
+import subprocess
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -101,3 +102,24 @@ class TestFetchSiteServerReadUrl:
         assert data is None
         assert err is not None
         assert "302" in err or "redirect" in err.lower()
+
+
+def test_without_the_address_check_files_work_and_addresses_are_refused(tmp_path):
+    """An install from before the check existed must start, and must never fetch unchecked."""
+    page = tmp_path / "page.html"
+    page.write_text("<h1>Hello</h1>")
+    code = """
+import sys
+sys.path.insert(0, sys.argv[1])
+sys.modules["mycelium_security"] = None  # as if it were not installed
+import server
+def fetched(*a, **k): raise SystemExit("fetched unchecked")
+server._OPENER.open = fetched
+print(server._read_path(sys.argv[2])[0])
+print(server._read_url("https://example.com/a.pdf"))
+"""
+    done = subprocess.run([sys.executable, "-c", code, str(_HERE), str(page)], capture_output=True, text=True, timeout=120)
+    assert done.returncode == 0, done.stderr
+    read, refused = done.stdout.splitlines()
+    assert "Hello" in read
+    assert refused.startswith("(None,") and "mycelium-security" in refused

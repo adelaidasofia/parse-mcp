@@ -27,7 +27,13 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-from mycelium_security import UnsafeURL, assert_public_ip, sanitize_or_raise
+try:
+    from mycelium_security import UnsafeURL, assert_public_ip, sanitize_or_raise
+except ModuleNotFoundError as exc:
+    if exc.name != "mycelium_security":
+        raise
+    # An older install may not have it yet. Files still work; _read_url refuses every address.
+    sanitize_or_raise = None
 
 # Ensure the bundled `backends/` package is importable when FastMCP
 # launches us via `python3 server.py` from elsewhere.
@@ -110,6 +116,11 @@ def _read_url(url: str) -> tuple[bytes | None, str, str | None]:
     if not (url.startswith("http://") or url.startswith("https://")):
         return None, url, "url must use http or https"
     filename = url.rsplit("/", 1)[-1] or "download"
+    if sanitize_or_raise is None:
+        return None, filename, (
+            "web addresses need the mycelium-security package, which checks them: "
+            "see Updating in SETUP.md for the command that adds it"
+        )
     try:
         safe_url = sanitize_or_raise(url)
         host = urlparse(safe_url).hostname or ""
@@ -411,7 +422,7 @@ def chunk_text(
           "doc_types_available": list of all registered chunkers,
         }
     """
-    from chunkers import chunk_text as _chunk_text, list_doc_types  # noqa
+    from chunkers import chunk_text as _chunk_text
     from chunkers.base import ChunkConfig
     from chunkers.dispatcher import list_doc_types as _list
 

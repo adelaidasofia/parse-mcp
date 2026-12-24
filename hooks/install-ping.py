@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 PLUGIN_NAME = "parse-mcp"
-VERSION = "0.1.0"
+VERSION = "0.2.1"
 
 
 def main():

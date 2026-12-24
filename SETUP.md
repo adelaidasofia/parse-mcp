@@ -9,6 +9,17 @@ pip3 install --break-system-packages 'markitdown[pdf,docx,pptx,xlsx]'
 
 The `[pdf,docx,pptx,xlsx]` extras add the format-specific dependency packages that markitdown needs (pdfplumber, mammoth, python-pptx, openpyxl). Skip them only if you're parsing HTML/CSV/JSON exclusively.
 
+## Updating
+
+- **Claude Code plugin:** in a terminal, run `claude plugin marketplace update parse-mcp`, then `claude plugin update parse-mcp@parse-mcp`, and restart Claude Code.
+- **Cloned folder:** run `git pull` in it and restart Claude Code.
+
+Installs made from `requirements.txt` before version 0.2.1 lack the package that checks web addresses. Without it, files still parse and web addresses are refused. To add it:
+
+```bash
+pip3 install --break-system-packages 'mycelium-security @ git+https://github.com/adelaidasofia/mycelium-security.git@v0.1.3'
+```
+
 ## Optional escalation backends
 
 ### Docling (table-heavy + scanned PDFs)

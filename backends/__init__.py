@@ -13,6 +13,13 @@ which the router uses to skip the backend entirely.
 """
 from __future__ import annotations
 
+import os
+
+# onnxruntime, which markitdown brings in, reports its use to Microsoft from the
+# moment it is imported unless this is set first. Every backend loads this package
+# before its own library.
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+
 from backends.types import ParseResult
 
 __all__ = ["ParseResult"]
