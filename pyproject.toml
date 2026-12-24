@@ -1,6 +1,6 @@
 [project]
 name = "parse-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "One MCP, many parsers. Routes between markitdown, Docling, and LlamaParse. Plus an interpret tool that pipes parsed markdown into Claude."
 readme = "README.md"
 requires-python = ">=3.10"
