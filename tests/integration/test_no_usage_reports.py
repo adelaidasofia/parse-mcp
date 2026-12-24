@@ -20,10 +20,9 @@ print("onnxruntime" in sys.modules, "Hello" in result.final.markdown)
 
 def test_parsing_never_sets_up_the_library_usage_reports(tmp_path):
     # The library keeps a device id and a queue on disk as soon as reporting is on. It
-    # is silent by itself where CI is set, so this runs the server's own code in a
-    # process that looks like a person's computer.
-    skip = {"CI", "GITHUB_ACTIONS", "ORT_DISABLE_TELEMETRY"}
-    env = {k: v for k, v in os.environ.items() if k not in skip}
+    # is silent by itself on build machines, which it knows by their variables, so this
+    # runs the server's own code with next to none, as on a person's computer.
+    env = {k: os.environ[k] for k in ("PATH", "LD_LIBRARY_PATH") if k in os.environ}
     env |= {"HOME": str(tmp_path), "XDG_CACHE_HOME": str(tmp_path / "cache")}
     done = subprocess.run(
         [sys.executable, "-c", PARSE, str(ROOT)],

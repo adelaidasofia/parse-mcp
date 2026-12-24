@@ -1,6 +1,9 @@
 # Core MCP runtime
 fastmcp>=3.2.3
 
+# Checks web addresses before they are fetched. Same pin as pyproject.toml.
+mycelium-security @ git+https://github.com/adelaidasofia/mycelium-security.git@v0.1.3
+
 # Default backend: Microsoft markitdown (MIT). Base install covers
 # PDF, DOCX, PPTX, XLSX, HTML, CSV, JSON, XML, EPub, ZIP. Audio + YouTube
 # require markitdown[all] which pulls youtube-transcript-api~=1.0 (no
