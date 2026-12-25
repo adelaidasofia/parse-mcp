@@ -13,6 +13,7 @@ The `[pdf,docx,pptx,xlsx]` extras add the format-specific dependency packages th
 
 - **Claude Code plugin:** in a terminal, run `claude plugin marketplace update parse-mcp`, then `claude plugin update parse-mcp@parse-mcp`, and restart Claude Code.
 - **Cloned folder:** run `git pull` in it and restart Claude Code.
+- **Claude Desktop:** download `parse-mcp.mcpb` from the [latest release](https://github.com/adelaidasofia/parse-mcp/releases/latest) and double-click it. Version 0.1.0 needed packages it didn't install, and it sent the parsing library's usage reports.
 
 Installs made from `requirements.txt` before version 0.2.1 lack the package that checks web addresses. Without it, files still parse and web addresses are refused. To add it:
 

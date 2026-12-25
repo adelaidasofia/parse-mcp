@@ -24,6 +24,8 @@ Open Claude Code, paste:
     /plugin marketplace add adelaidasofia/parse-mcp
     /plugin install parse-mcp@parse-mcp
 
+**Claude Desktop:** download `parse-mcp.mcpb` from the [latest release](https://github.com/adelaidasofia/parse-mcp/releases/latest) and double-click it. It installs its own Python and packages, so the first start takes a few minutes. To update, do the same with the newer file. Docling and LlamaParse are not in this version: use the plugin for those.
+
 <details><summary>Legacy install</summary>
 
 Manual install (pre-plugin-marketplace). See `SETUP.md` for full details.

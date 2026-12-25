@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "parse-mcp",
   "display_name": "One MCP, many parsers",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "One MCP, many parsers. Routes between markitdown, Docling, and LlamaParse. Plus an interpret tool that pipes parsed markdown into Claude.",
   "author": {
     "name": "adelaidasofia",
@@ -24,16 +24,17 @@
     "parse"
   ],
   "server": {
-    "type": "python",
+    "type": "uv",
     "entry_point": "server.py",
     "mcp_config": {
-      "command": "python3",
+      "command": "uv",
       "args": [
-        "${__dirname}/server.py"
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server.py"
       ],
-      "env": {
-        "LLAMAPARSE_API_KEY": "${user_config.llamaparse_api_key}"
-      }
+      "env": {}
     }
   },
   "tools_generated": true,
@@ -43,15 +44,9 @@
       "darwin",
       "win32",
       "linux"
-    ]
-  },
-  "user_config": {
-    "llamaparse_api_key": {
-      "type": "string",
-      "title": "LlamaParse API key (optional)",
-      "description": "Optional fallback backend; only required for llamaparse routing",
-      "required": false,
-      "sensitive": true
+    ],
+    "runtimes": {
+      "python": ">=3.10,<3.14"
     }
   }
 }
