@@ -3,7 +3,7 @@
   "name": "parse-mcp",
   "display_name": "One MCP, many parsers",
   "version": "0.2.1",
-  "description": "One MCP, many parsers. Routes between markitdown, Docling, and LlamaParse. Plus an interpret tool that pipes parsed markdown into Claude.",
+  "description": "Reads PDF, Word, PowerPoint, Excel, HTML, CSV and web pages as markdown.",
   "author": {
     "name": "adelaidasofia",
     "url": "https://github.com/adelaidasofia"
