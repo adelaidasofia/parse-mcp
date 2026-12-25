@@ -1,6 +1,9 @@
 # Core MCP runtime
 fastmcp>=3.2.3
 
+# Trusted certificates, for Pythons that come without any.
+certifi
+
 # Checks web addresses before they are fetched. Same pin as pyproject.toml.
 mycelium-security @ git+https://github.com/adelaidasofia/mycelium-security.git@v0.1.3
 
