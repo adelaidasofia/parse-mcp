@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import datetime
 import os
+import ssl
 import sys
 import urllib.error
 import urllib.request
@@ -41,6 +42,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
+import certifi  # noqa: E402
 from fastmcp import FastMCP
 
 import router  # noqa: E402
@@ -65,7 +67,16 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
     http_error_308 = http_error_301
 
 
-_OPENER = urllib.request.build_opener(_NoRedirectHandler())
+def _https_context() -> ssl.SSLContext:
+    """The computer's own trusted certificates plus certifi's. The Python that uv installs on a Mac finds none by itself."""
+    context = ssl.create_default_context()
+    context.load_verify_locations(certifi.where())
+    return context
+
+
+_OPENER = urllib.request.build_opener(
+    _NoRedirectHandler(), urllib.request.HTTPSHandler(context=_https_context())
+)
 
 # 25 MB default ceiling. Override via env. Keeps the synchronous parse
 # path responsive and matches the memory-runtime-pro parse-layer ceiling

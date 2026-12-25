@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.git*
+.claude-plugin/
+.mcp.json
+hooks/
+tests/
+Makefile
+SETUP.md
+requirements*.txt
+server.json
+*.mcpb

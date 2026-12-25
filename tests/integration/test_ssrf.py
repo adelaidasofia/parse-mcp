@@ -8,6 +8,7 @@ actually invokes the helper.
 """
 from __future__ import annotations
 
+import os
 import socket
 import subprocess
 import sys
@@ -123,3 +124,17 @@ print(server._read_url("https://example.com/a.pdf"))
     read, refused = done.stdout.splitlines()
     assert "Hello" in read
     assert refused.startswith("(None,") and "mycelium-security" in refused
+
+
+def test_web_pages_open_where_python_finds_no_certificates():
+    """As on a Mac with the Python that the desktop bundle installs: its own list of trusted certificates is empty."""
+    code = """
+import urllib.request
+import server
+[https] = [h for h in server._OPENER.handlers if isinstance(h, urllib.request.HTTPSHandler)]
+print(https._context.cert_store_stats()["x509_ca"])
+"""
+    env = {**os.environ, "SSL_CERT_FILE": "/no/such/file", "SSL_CERT_DIR": "/no/such/folder"}
+    run = subprocess.run([sys.executable, "-c", code], cwd=_HERE, env=env, capture_output=True, text=True, timeout=120)
+    assert run.returncode == 0, run.stderr
+    assert int(run.stdout.split()[-1]) > 50

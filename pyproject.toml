@@ -3,16 +3,24 @@ name = "parse-mcp"
 version = "0.2.1"
 description = "One MCP, many parsers. Routes between markitdown, Docling, and LlamaParse. Plus an interpret tool that pipes parsed markdown into Claude."
 readme = "README.md"
-requires-python = ">=3.10"
+# Without a ceiling, the Claude Desktop bundle can pick a Python too new for its packages.
+requires-python = ">=3.10,<3.14"
 license = { text = "MIT" }
 authors = [{ name = "Adelaida Diaz-Roa" }]
 dependencies = [
     "fastmcp>=3.2.3",
     "anthropic>=0.40",
     "markitdown[pdf,docx,pptx,xlsx]>=0.0.1",
+    "certifi",
+    # The last versions published ready to use for Intel Macs. Newer ones would have to be built there.
+    "caio<1; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    # On Windows, onnxruntime's usage reports can only be turned off from 1.31, which needs Python 3.11.
+    "onnxruntime>=1.31; sys_platform == 'win32' and python_version >= '3.11'",
     # SSRF hardening for outbound URL fetch (MYC-101).
     # Flip to named PyPI dep when trusted publisher is configured.
-    "mycelium-security @ git+https://github.com/adelaidasofia/mycelium-security.git@v0.1.3",
+    "mycelium-security @ https://github.com/adelaidasofia/mycelium-security/archive/refs/tags/v0.1.3.tar.gz",
 ]
 
 [project.optional-dependencies]
