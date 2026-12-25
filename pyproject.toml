@@ -13,6 +13,7 @@ dependencies = [
     "markitdown[pdf,docx,pptx,xlsx]>=0.0.1",
     "certifi",
     # The last versions published ready to use for Intel Macs. Newer ones would have to be built there.
+    "caio<1; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     # On Windows, onnxruntime's usage reports can only be turned off from 1.31, which needs Python 3.11.
