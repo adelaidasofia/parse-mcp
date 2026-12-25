@@ -12,9 +12,10 @@ dependencies = [
     "anthropic>=0.40",
     "markitdown[pdf,docx,pptx,xlsx]>=0.0.1",
     "certifi",
-    # markitdown needs onnxruntime, which stopped publishing for Intel Macs at 1.24. On Windows
-    # its usage reports can only be turned off from 1.31, and that version needs Python 3.11.
+    # The last versions published ready to use for Intel Macs. Newer ones would have to be built there.
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    # On Windows, onnxruntime's usage reports can only be turned off from 1.31, which needs Python 3.11.
     "onnxruntime>=1.31; sys_platform == 'win32' and python_version >= '3.11'",
     # SSRF hardening for outbound URL fetch (MYC-101).
     # Flip to named PyPI dep when trusted publisher is configured.
